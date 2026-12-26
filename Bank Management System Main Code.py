@@ -4,6 +4,7 @@
 
 accounts ={'acc':[],'name':[],'bal':[]}
 choice=1
+# All Options
 while choice!=0:
     print('\t\t',"✽"*26)
     print("\t\t###########  BANK MANAGEMENT SYSTEM ###########")
@@ -13,25 +14,32 @@ while choice!=0:
     print("\n3. WITHDRAW MONEY ")
     print("\n4. CHECK BALANCE ")
     print("\n5. DISPLAY ALL ACCOUNTS ")
-    print("\n6. SHOW TRANSACTION HISTORY  ")
+    print("\n6. TRANSFER MONEY  ")
     print("\n0. EXIT")
     choice =int(input('Enter Your Choice:'))
+# Creation of New Account
     if choice==1:
         print("\n--- CREATE NEW ACCOUNT ---")
-        r=int(input("Enter Account Number: "))        
-        name=input("Ente Account Holder Name:")
-        p=float(input("Enter Initial Deposite:"))
-        
-        accounts["acc"].append(r)
-        accounts["name"].append(name)
-        accounts["bal"].append(p)
-        print("#### Account Created Successfully! ####")
+        r=int(input("Enter Account Number: "))
+        if r in accounts['acc']:
+            print('Accounts Already Exists!')
+        else:
+            name=input("Ente Account Holder Name:")
+            p=float(input("Enter Initial Deposite:"))
+            if p <0:
+                print("Initial Balance Can't be Negative!!")
+            else:
+                accounts["acc"].append(r)
+                accounts["name"].append(name)
+                accounts["bal"].append(p)
+            print("Account Created Successfully!")
         input('Press any key...')
+# Deposite Money
     elif choice==2:
         print("\n--- DEPOSIT MONEY ---")
-        acc=int(input('Enter Account Number:'))
-        if acc in accounts['acc']:
-            acc= accounts['acc'].index(acc)
+        z=int(input('Enter Account Number:'))
+        if z in accounts['acc']:
+            acc= accounts['acc'].index(z)
             deposit=float(input('Enter Amount to Deposit: '))
             if deposit > 0:
                 accounts['bal'][acc] += deposit
@@ -42,12 +50,13 @@ while choice!=0:
         else:
             print('Account Not Found')
         input('Press any key...')
+# Withdraw Money
     elif choice==3:
         print("\n--- WITHDRAW MONEY ---")
         k=int(input('Enter Account Number:'))
         if k in accounts ['acc']:
             k= accounts['acc'].index(k)
-            draw= float(input('Enter Ammount to Deposite: '))
+            draw= float(input('Enter Ammount to Withdraw: '))
             if draw > 0:
                 accounts['bal'][k]-=draw
                 print('Please Collect Your Cash!')
@@ -57,6 +66,7 @@ while choice!=0:
         else:
             print('Account not Found')
         input('Press any key...')
+# Check Balance
     elif choice==4:
         print("\n--- CHECK BALANCE ---")
         r = int(input('Enter Your Account Number:'))
@@ -66,29 +76,57 @@ while choice!=0:
                 print('Account Holder Name:',accounts['name'][i])
                 print('Account Balance:',accounts['bal'][i])
         input('Press any key...')
+# Display All Accounts
     elif choice==5:        
         o=12345678
         l=int(input('Enter Password:'))
         print("\n--- ALL ACCOUNTS ---")
         if l == o:
-            for i in range(len(accounts['acc'])):
-                print('Account Numer:',accounts['acc'][i])
-                print('Account Holder Name:',accounts['name'][i])
-                print('Balance:',accounts['bal'][i])
-            input('Press any key...')
+            if len(accounts['acc'])>0:
+                for i in range(len(accounts['acc'])):
+                    print( i+1,'.')
+                    print('Account Numer:',accounts['acc'][i])
+                    print('Account Holder Name:',accounts['name'][i])
+                    print('Balance:',accounts['bal'][i])
+            else:
+                print('No Accounts Found!')
+                input('Press any key...')
         else:
             print('Access Denied')
-            
+# Money Tranfer b/w Accounts            
     elif choice==6:
-        print('Transaction History')
-        input('Press any key...')
-        
-        
+        print("\n--- TRANSFER MONEY ---")
+        s=int(input("Enter Sender's Account Number:"))
+        r=int(input("Enter Receiver's Account Number:"))
+        if s in accounts['acc'] and r in accounts['acc']:
+            if s== r:
+                print("Can't Transfer Money to the Same Account")
+            else:
+                d = accounts['acc'].index(s)
+                v = accounts['acc'].index(r)
+                a =float(input('Enter Amount to Transfer:'))
+            if a <= 0:
+                print("Enter Valid Amount!")
+            elif a > accounts['bal'][d]:
+                print("Insufficient Balance!")
+            else:
+                accounts['bal'][d] -= a
+                accounts['bal'][v] += a
+                print('Money Transferred Successfully!')
+                print("\n--- UPDATED ACCOUNT DETAILS ---")
+                print("Sender Account Number:",s)
+                print("Sender Name:", accounts['name'][d])
+                print("Remaining Balance:", accounts['bal'][d])
+                print('-------------------')
+                print("Receiver Account Number:", r)
+                print("Receiver Name:", accounts['name'][v])
+                print("Updated Balance:", accounts['bal'][v])
+        else:
+            print("Sender or Receiver Account Not Found!")
+        input('Press any key...')        
+# Exit
     elif choice==0:
         print ("Thank You For Using Our Bank, PLease Visit Again...")
         break
     else:
         print(" Invalid Choice,Please Try Again! ")
-        
-   
-   
