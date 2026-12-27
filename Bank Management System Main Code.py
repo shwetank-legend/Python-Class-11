@@ -10,7 +10,7 @@ while choice!=0:
     print("\t\t###########  BANK MANAGEMENT SYSTEM ###########")
     print('\t\t',"✽"*26)
     print("\n1. CREATE NEW ACCOUNT ")
-    print("\n2. DEPOSITE MONEY ")
+    print("\n2. DEPOSIT MONEY ")
     print("\n3. WITHDRAW MONEY ")
     print("\n4. CHECK BALANCE ")
     print("\n5. DISPLAY ALL ACCOUNTS ")
@@ -25,7 +25,7 @@ while choice!=0:
             print('Accounts Already Exists!')
         else:
             name=input("Ente Account Holder Name:")
-            p=float(input("Enter Initial Deposite:"))
+            p=float(input("Enter Initial Deposit:"))
             if p <0:
                 print("Initial Balance Can't be Negative!!")
             else:
