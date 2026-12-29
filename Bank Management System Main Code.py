@@ -10,7 +10,7 @@ while choice!=0:
     print("\t\t###########  BANK MANAGEMENT SYSTEM ###########")
     print('\t\t',"✽"*26)
     print("\n1. CREATE NEW ACCOUNT ")
-    print("\n2. DEPOSIT MONEY ")
+    print("\n2. DEPOSITE MONEY ")
     print("\n3. WITHDRAW MONEY ")
     print("\n4. CHECK BALANCE ")
     print("\n5. DISPLAY ALL ACCOUNTS ")
@@ -25,7 +25,7 @@ while choice!=0:
             print('Accounts Already Exists!')
         else:
             name=input("Ente Account Holder Name:")
-            p=float(input("Enter Initial Deposit:"))
+            p=float(input("Enter Initial Deposite:"))
             if p <0:
                 print("Initial Balance Can't be Negative!!")
             else:
@@ -57,12 +57,15 @@ while choice!=0:
         if k in accounts ['acc']:
             k= accounts['acc'].index(k)
             draw= float(input('Enter Ammount to Withdraw: '))
-            if draw > 0:
+            if draw <= 0:
+                print('Enter Valid Ammount!')
+            elif draw > accounts['bal'][k]:
+                print('Insufficient Balnce')
+                print('Your Available Balance:', accounts ['bal'][k])
+            else:
                 accounts['bal'][k]-=draw
                 print('Please Collect Your Cash!')
                 print('Your Updated Balance:', accounts['bal'][k])
-            else:
-                print('Insufficient Balance!')
         else:
             print('Account not Found')
         input('Press any key...')
@@ -123,7 +126,7 @@ while choice!=0:
                 print("Updated Balance:", accounts['bal'][v])
         else:
             print("Sender or Receiver Account Not Found!")
-        input('Press any key...')    
+        input('Press any key...')        
 # Exit
     elif choice==0:
         print ("Thank You For Using Our Bank, PLease Visit Again...")
