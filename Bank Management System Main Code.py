@@ -20,8 +20,10 @@ while choice!=0:
 # Creation of New Account
     if choice==1:
         print("\n--- CREATE NEW ACCOUNT ---")
-        r=int(input("Enter Account Number: "))
-        if r in accounts['acc']:
+        r=input("Enter Account Number: ")
+        if len(r) != 10 or not r.isdigit():
+            print('Account Number Must Contain Exactly 10 Digits!(NOT Alphabets!)')
+        elif int(r) in accounts['acc']:
             print('Accounts Already Exists!')
         else:
             name=input("Ente Account Holder Name:")
@@ -32,12 +34,12 @@ while choice!=0:
                 accounts["acc"].append(r)
                 accounts["name"].append(name)
                 accounts["bal"].append(p)
-            print("Account Created Successfully!")
+                print("Account Created Successfully!")
         input('Press any key...')
 # Deposite Money
     elif choice==2:
         print("\n--- DEPOSIT MONEY ---")
-        z=int(input('Enter Account Number:'))
+        z=input('Enter Account Number:')
         if z in accounts['acc']:
             acc= accounts['acc'].index(z)
             deposit=float(input('Enter Amount to Deposit: '))
@@ -53,7 +55,7 @@ while choice!=0:
 # Withdraw Money
     elif choice==3:
         print("\n--- WITHDRAW MONEY ---")
-        k=int(input('Enter Account Number:'))
+        k=input('Enter Account Number:')
         if k in accounts ['acc']:
             k= accounts['acc'].index(k)
             draw= float(input('Enter Ammount to Withdraw: '))
@@ -72,7 +74,7 @@ while choice!=0:
 # Check Balance
     elif choice==4:
         print("\n--- CHECK BALANCE ---")
-        r = int(input('Enter Your Account Number:'))
+        r = input('Enter Your Account Number:')
         for i in range(len(accounts['acc'])):
             if accounts['acc'][i]==r:
                 print('Account Numer:',accounts['acc'][i])
@@ -99,10 +101,10 @@ while choice!=0:
 # Money Tranfer b/w Accounts            
     elif choice==6:
         print("\n--- TRANSFER MONEY ---")
-        s=int(input("Enter Sender's Account Number:"))
-        r=int(input("Enter Receiver's Account Number:"))
+        s=input("Enter Sender's Account Number:")
+        r=input("Enter Receiver's Account Number:")
         if s in accounts['acc'] and r in accounts['acc']:
-            if s== r:
+            if s == r:
                 print("Can't Transfer Money to the Same Account")
             else:
                 d = accounts['acc'].index(s)
