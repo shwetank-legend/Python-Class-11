@@ -1,0 +1,41 @@
+#Project Name: Bank Management System
+# Language: Python
+# Date: 23/12/2026
+import tkinter as tk
+from tkinter import messagebox
+accounts ={'acc':[],'name':[],'bal':[]}
+#main window 
+root= tk.Tk()
+root.title("Bank managment system")
+root.geometry("600x400")
+root.configure(bg="pink")
+
+#Main Heading 
+heading=tk.Label(
+    root,
+    text="BANK MANAGEMENT SYSTEM",
+    font=("Arial",22, "bold"),
+    bg="pink",
+    fg="black",
+    pady=15
+)
+heading.pack(fill="x")
+# Menu Frame
+menu_frame = tk.Frame(root, bg="#EAF2F8")
+menu_frame.pack(pady=30)
+# Menu Buttons
+tk.Button(menu_frame, text="1. CREATE NEW ACCOUNT",
+          width=50, height=4).pack(pady=10)
+tk.Button(menu_frame, text="2. DEPOSIT MONEY",
+          width=50, height=4).pack(pady=10)
+tk.Button(menu_frame, text="3. WITHDRAW MONEY",
+          width=50, height=4).pack(pady=10)
+tk.Button(menu_frame, text="4. CHECK BALANCE",
+          width=50, height=4).pack(pady=10)
+tk.Button(menu_frame, text="5. DISPLAY ALL ACCOUNTS",
+          width=50, height=4).pack(pady=10)
+tk.Button(menu_frame, text="6. TRANSFER MONEY",
+          width=50, height=4).pack(pady=10)
+tk.Button(root, text="EXIT", width=20, height=8,
+          command=root.destroy).pack(pady=20)
+root.mainloop()
