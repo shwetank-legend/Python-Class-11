@@ -44,37 +44,37 @@ while choice!=0:
 #Delete Account
     elif choice==2:
         print("\n--- ACCOUNT DELETION ---")
-        r = int(input("Enter Account Number to delete: "))
+        r = input("Enter Account Number to delete: ")
         if r in accounts['acc']:
             i = accounts['acc'].index(r)
             print("Account Details:")
-            print("Account Number:", student['acc'][i])
-            print("Account Holder Name:", student['name'][i])
-            print("Balance:", student['bal'][i])
-            confirm = input(
-                "\nAre you sure you want to delete this student? (Y/N): ")
-            if confirm.lower() == 'y':
-                student['acc'].pop(i)
-                student['name'].pop(i)
-                student['bal'].pop(i)
-
+            print("Account Number:", accounts['acc'][i])
+            print("Account Holder Name:", accounts['name'][i])
+            print("Balance:", accounts['bal'][i])
+            c = input("\nAre you sure you want to delete this Account? (Y/N): ")
+            if c.lower() == 'y':
+                accounts['acc'].pop(i)
+                accounts['name'].pop(i)
+                accounts['bal'].pop(i)
                 print("Account deleted successfully!")
             else:
                 print("Account operation cancelled!")
         else:
             print("Account not found!")
+        input('Press Any Key...')
 #Edit Account
     elif choice==3:
         print("\n--- EDIT ACCOUNT ---")
-        e=int(input('Enter Account Number:'))
+        e=input('Enter Account Number:')
         if e in accounts['acc']:
             i = accounts['acc'].index(e)
-            print("Old Account Number:", student['acc'][i])
-            print("Old Account holder name:", student['name'][i])
-            student['name'][i] = input("Enter New Name: ")
+            print("Account Number:", accounts['acc'][i])
+            print("Old Account holder name:", accounts['name'][i])
+            accounts['name'][i] = input("Enter New Name: ")
             print("Account record updated successfully!")
         else:
             print("Account not found!")
+        input('Press Any Key...')
 # Deposite Money
     elif choice==4:
         print("\n--- DEPOSIT MONEY ---")
@@ -120,11 +120,13 @@ while choice!=0:
     elif choice==6:
         print("\n--- CHECK BALANCE ---")
         r = input('Enter Your Account Number:')
-        for i in range(len(accounts['acc'])):
-            if accounts['acc'][i]==r:
-                print('Account Numer:',accounts['acc'][i])
-                print('Account Holder Name:',accounts['name'][i])
-                print('Account Balance:',accounts['bal'][i])
+        if r in accounts['acc']:
+            i = accounts['acc'].index(r)
+            print('Account Numer:',accounts['acc'][i])
+            print('Account Holder Name:',accounts['name'][i])
+            print('Account Balance:',accounts['bal'][i])
+        else:
+            print('Account Not Found!')
         input('Press any key...')
 # Display All Accounts
     elif choice==7:        
